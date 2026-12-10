@@ -121,10 +121,12 @@ function formatBRL(cents: number | null | undefined): string {
 function formatTime(dateStr: string): { time: string; date: string } {
   try {
     const d = new Date(dateStr)
-    const time = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
-    const today = new Date()
-    const isToday = d.toDateString() === today.toDateString()
-    const date = isToday ? 'Hoje' : d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })
+    const tz = 'America/Sao_Paulo'
+    const time = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: tz })
+    const todayStr = new Date().toLocaleDateString('pt-BR', { timeZone: tz })
+    const itemDateStr = d.toLocaleDateString('pt-BR', { timeZone: tz })
+    const isToday = itemDateStr === todayStr
+    const date = isToday ? 'Hoje' : d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: tz })
     return { time, date }
   } catch {
     return { time: '12:00', date: 'Hoje' }

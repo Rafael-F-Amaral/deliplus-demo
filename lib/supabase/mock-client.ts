@@ -327,14 +327,14 @@ function handleMockRpc(fnName: string, params: Record<string, any> = {}) {
       const sub = db.billing_subscriptions[0]
       return {
         data: {
-          organization_id: "demo_org_01",
-          has_customer: true,
-          stripe_customer_id: "cus_demo_casanoma",
-          subscription_status: sub?.status || "active",
-          plan_code: sub?.plan_code || "pro",
-          store_limit: sub?.store_limit || 5,
-          cancel_at_period_end: Boolean(sub?.cancel_at_period_end),
+          plan_code: sub?.plan_code || "multi_3",
+          status: sub?.status || "active",
           current_period_end: sub?.current_period_end || new Date(Date.now() + 24 * 86400_000).toISOString(),
+          cancel_at_period_end: Boolean(sub?.cancel_at_period_end),
+          collection_paused: false,
+          pending_plan_code: null,
+          pending_effective_at: null,
+          plan_change_in_progress: false,
         },
         error: null,
       }
@@ -342,15 +342,13 @@ function handleMockRpc(fnName: string, params: Record<string, any> = {}) {
 
     case "resolve_active_organization_entitlement_facts": {
       const sub = db.billing_subscriptions[0]
-      const activeStoresCount = db.stores.filter((s) => s.status === "active").length
       return {
         data: {
-          organization_id: "demo_org_01",
-          plan_code: sub?.plan_code || "pro",
+          trial_plan_code: null,
+          trial_valid_until: null,
+          subscription_plan_code: sub?.plan_code || "multi_3",
           subscription_status: sub?.status || "active",
-          store_limit: sub?.store_limit || 5,
-          active_stores_count: activeStoresCount,
-          can_activate_store: true,
+          subscription_collection_paused: false,
         },
         error: null,
       }
@@ -409,7 +407,15 @@ export function createMockSupabaseClient() {
       return new MockQueryBuilder(table)
     },
     rpc(fnName: string, params?: Record<string, any>) {
-      return Promise.resolve(handleMockRpc(fnName, params))
+      const execute = () => Promise.resolve(handleMockRpc(fnName, params))
+      return {
+        single: () => execute(),
+        maybeSingle: () => execute(),
+        then: (
+          onfulfilled?: ((value: { data: any; error: any }) => any) | null,
+          onrejected?: ((reason: any) => any) | null
+        ) => execute().then(onfulfilled, onrejected),
+      }
     },
     storage: {
       from(_bucket: string) {

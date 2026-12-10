@@ -1311,7 +1311,7 @@ export default function InventoryClient({
             <div className="w-5 h-[2px] bg-[#C46949] mt-1"></div>
           </div>
           <div className="flex flex-col items-center">
-            <img src="/images/logo-opt.png" alt="DeliPlus" className="h-10 object-contain mb-1" />
+            <img src="/images/logo-opt.jpg" alt="DeliPlus" className="h-10 object-contain mb-1" />
             <span className="text-[7px] tracking-[0.25em]">Soluções para uma cozinha mais eficiente</span>
           </div>
           <div className="flex flex-col items-end gap-0.5 text-right">

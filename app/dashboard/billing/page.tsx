@@ -22,7 +22,7 @@ import {
   SubscriptionManagementSubmit,
 } from "./subscription-management-form"
 
-export const metadata: Metadata = { title: "Planos e assinatura | Deli Plus" }
+export const metadata: Metadata = { title: "Planos e Assinatura | DeliPlus" }
 export const dynamic = "force-dynamic"
 
 const plans = [

@@ -10,8 +10,22 @@ import { StorefrontStore, StorefrontCategory, StorefrontProduct } from "@/types/
 
 export const dynamic = "force-dynamic"
 
-export const metadata: Metadata = {
-  robots: { index: false, follow: false },
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ storeSlug: string }>
+}): Promise<Metadata> {
+  const { storeSlug } = await params
+  const result = await getPublicStoreBySlug(storeSlug).catch(() => null)
+  const storeName =
+    (result && result.status === "found" ? result.store.name : null) ||
+    (storeSlug === "casa-noma" ? MOCK_CASA_NOMA_STORE.name : "Cardápio Digital")
+
+  return {
+    title: `${storeName} — Cardápio Digital | DeliPlus`,
+    description: `Peça online no cardápio digital da ${storeName} pela plataforma DeliPlus.`,
+    robots: { index: false, follow: false },
+  }
 }
 
 async function loadStoreCatalog(admin: any, storeId: string) {

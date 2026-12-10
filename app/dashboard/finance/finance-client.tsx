@@ -273,6 +273,7 @@ export function FinanceClient({
           year: "numeric",
           hour: "2-digit",
           minute: "2-digit",
+          timeZone: "America/Sao_Paulo",
         });
 
         return {
@@ -749,7 +750,7 @@ export function FinanceClient({
         {/* --- ROW 2: GRÁFICO DE BARRAS & FORMAS DE PAGAMENTO --- */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-3 lg:gap-3.5 items-stretch shrink-0">
           {/* Card: Evolução da receita - Spans 7 cols */}
-          <div className="lg:col-span-7 bg-white dark:bg-[#1B241E] rounded-[20px] p-3.5 sm:p-4 lg:p-4.5 border border-[#ECECE8] dark:border-[#2A382E] shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex flex-col justify-between">
+          <div className="lg:col-span-7 bg-white dark:bg-[#1B241E] rounded-[20px] p-3.5 sm:p-4 lg:p-4.5 border border-[#ECECE8] dark:border-[#2A382E] shadow-[0_1px_3px_rgba(0,0,0,0.02)] flex flex-col justify-between overflow-hidden min-w-0">
             <div>
               {/* Header */}
               <div className="flex items-center justify-between mb-1.5">
@@ -802,7 +803,7 @@ export function FinanceClient({
                 </div>
 
                 {/* Chart Grid & Bars Area */}
-                <div className="flex-1 relative flex flex-col justify-between pb-5">
+                <div className="flex-1 min-w-0 relative flex flex-col justify-between pb-5">
                   {/* 6 Horizontal Grid Lines spanning 100% width */}
                   <div className="absolute inset-x-0 top-0 bottom-5 flex flex-col justify-between pointer-events-none">
                     {[0, 1, 2, 3, 4, 5].map((lvl) => (
@@ -811,7 +812,7 @@ export function FinanceClient({
                   </div>
 
                   {/* Columns Container: Distributed evenly across 100% width */}
-                  <div className="relative z-10 w-full h-full flex items-end justify-between px-1 sm:px-2">
+                  <div className="relative z-10 w-full h-full flex items-end justify-between px-0.5 sm:px-1">
                     {barChartData.map((d, i) => {
                       const grossPct = Math.min(100, Math.max(3, (d.gross / maxBarValue) * 100));
                       const netPct = Math.min(100, Math.max(3, (d.net / maxBarValue) * 100));
@@ -824,7 +825,7 @@ export function FinanceClient({
                           tabIndex={0}
                           role="button"
                           aria-label={`${d.date}: vendas brutas ${formatBRL(d.gross)}, líquida ${formatBRL(d.net)}`}
-                          className="flex-1 h-full flex flex-col justify-end items-center relative group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B4482D] dark:focus-visible:ring-[#FF7D4F] rounded-md"
+                          className="flex-1 min-w-0 h-full flex flex-col justify-end items-center relative group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B4482D] dark:focus-visible:ring-[#FF7D4F] rounded-md"
                           onMouseEnter={() => setHoveredBarIndex(i)}
                           onMouseLeave={() => setHoveredBarIndex(null)}
                           onClick={() => setHoveredBarIndex(hoveredBarIndex === i ? null : i)}
@@ -841,10 +842,10 @@ export function FinanceClient({
                           )}
 
                           {/* 3 Bars Side-by-Side (Azul, Verde, Laranja) */}
-                          <div className="relative z-10 w-full flex items-end justify-center gap-0.5 sm:gap-1 lg:gap-1.5 h-full px-0.5">
+                          <div className="relative z-10 w-full flex items-end justify-center gap-0.5 xl:gap-1 h-full px-0.5">
                             {/* Bar 1: Gross (Azul #2563EB) */}
                             <div
-                              className="w-1.5 sm:w-2 lg:w-2.5 bg-[#2563EB] rounded-t-xs transition-all duration-150"
+                              className="w-1 sm:w-1.5 xl:w-2 bg-[#2563EB] rounded-t-xs transition-all duration-150"
                               style={{
                                 height: `${grossPct}%`,
                                 opacity: isHovered ? 1 : 0.88,
@@ -853,7 +854,7 @@ export function FinanceClient({
 
                             {/* Bar 2: Net (Verde Esmeralda #059669) */}
                             <div
-                              className="w-1.5 sm:w-2 lg:w-2.5 bg-[#059669] rounded-t-xs transition-all duration-150"
+                              className="w-1 sm:w-1.5 xl:w-2 bg-[#059669] rounded-t-xs transition-all duration-150"
                               style={{
                                 height: `${netPct}%`,
                                 opacity: isHovered ? 1 : 0.88,
@@ -862,7 +863,7 @@ export function FinanceClient({
 
                             {/* Bar 3: Fee (Laranja #EA580C) */}
                             <div
-                              className="w-1.5 sm:w-2 lg:w-2.5 bg-[#EA580C] rounded-t-xs transition-all duration-150"
+                              className="w-1 sm:w-1.5 xl:w-2 bg-[#EA580C] rounded-t-xs transition-all duration-150"
                               style={{
                                 height: `${feePct}%`,
                                 opacity: isHovered ? 1 : 0.88,
@@ -872,7 +873,7 @@ export function FinanceClient({
 
                           {/* Date Label beneath the bars */}
                           <span
-                            className={`absolute -bottom-5 text-[9px] sm:text-[9.5px] font-sans font-semibold transition-colors ${
+                            className={`absolute -bottom-5 text-[8.5px] sm:text-[9px] font-sans font-semibold whitespace-nowrap transition-colors ${
                               isHovered ? "text-[#1C201A] dark:text-[#FF7D4F] font-bold" : "text-[#1C201A]/80 dark:text-[#9CA79E]"
                             }`}
                           >
@@ -897,7 +898,7 @@ export function FinanceClient({
                       }}
                     >
                       <div className="font-semibold text-gray-200 pb-1 border-b border-white/10 flex items-center justify-between gap-4">
-                        <span>{barChartData[hoveredBarIndex].date}/2025</span>
+                        <span>{barChartData[hoveredBarIndex].date}/2026</span>
                         <span className="text-[10px] text-gray-400">
                           {barChartData[hoveredBarIndex].orders} pedidos
                         </span>

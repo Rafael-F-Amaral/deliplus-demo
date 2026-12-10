@@ -1,5 +1,5 @@
 import { Figtree, Geist_Mono, Playfair_Display } from "next/font/google"
-import type { Viewport } from "next"
+import type { Metadata, Viewport } from "next"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -13,6 +13,12 @@ const fontMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
 })
+
+export const metadata: Metadata = {
+  title: "DeliPlus — Plataforma de Delivery",
+  description:
+    "Plataforma SaaS completa para gestão de delivery, cardápio digital e pedidos em tempo real.",
+}
 
 export const viewport: Viewport = {
   width: "device-width",

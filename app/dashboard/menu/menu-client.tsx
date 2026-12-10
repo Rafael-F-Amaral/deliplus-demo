@@ -1698,17 +1698,17 @@ export default function MenuClient({
       {/* Main Table Container */}
       <div className="hidden md:flex flex-col flex-1 bg-white dark:bg-[#1B241E] border border-[#E9E4D4] dark:border-[#2A382E] rounded-2xl shadow-sm overflow-hidden justify-between">
         <div className="w-full overflow-x-auto">
-          <table className="w-full text-left text-[14px]">
+          <table className="w-full text-left text-[13.5px]">
             <thead className="bg-[#FAF8F0] dark:bg-[#222C25] border-b border-[#E9E4D4] dark:border-[#2A382E]">
-              <tr className="text-[14px] font-semibold text-[#2E4233] dark:text-[#F2EFE9]">
-                <th className="px-4 py-2.5 w-[76px]">Foto</th>
-                <th className="px-4 py-2.5 w-[24%]">Produto</th>
-                <th className="px-3 py-2.5 text-center w-[14%] whitespace-nowrap">Adicionais</th>
-                <th className="px-4 py-2.5 text-left w-[13%] whitespace-nowrap">Valor</th>
-                <th className="px-4 py-2.5 text-left w-[17%] whitespace-nowrap">Preço promocional</th>
-                <th className="px-3 py-2.5 text-center w-[14%] whitespace-nowrap">Disponibilidade</th>
-                <th className="px-4 py-2.5 text-center w-[14%] whitespace-nowrap">Quantidade</th>
-                <th className="px-4 py-2.5 text-right w-[4%] min-w-[56px]">Ações</th>
+              <tr className="text-[13px] font-semibold text-[#2E4233] dark:text-[#F2EFE9]">
+                <th className="px-3 py-2.5 w-[72px]">Foto</th>
+                <th className="px-2.5 py-2.5">Produto</th>
+                <th className="px-2 py-2.5 text-center whitespace-nowrap">Adicionais</th>
+                <th className="px-2.5 py-2.5 text-left whitespace-nowrap">Valor</th>
+                <th className="px-2.5 py-2.5 text-left whitespace-nowrap">Promocional</th>
+                <th className="px-2 py-2.5 text-center whitespace-nowrap">Disponibilidade</th>
+                <th className="px-2 py-2.5 text-center whitespace-nowrap">Quantidade</th>
+                <th className="px-3 py-2.5 text-right whitespace-nowrap">Ações</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E9E4D4] dark:divide-[#233026] border-b border-[#E9E4D4] dark:border-[#233026]">
@@ -1723,7 +1723,7 @@ export default function MenuClient({
                     }`}
                   >
                     {/* Foto Thumbnail com Menu: Ampliar / Trocar */}
-                    <td id={itemIdx === 0 ? "tour-photo-action" : undefined} className={`px-4 py-2 align-middle transition-opacity duration-200 ${isPaused ? "opacity-35 grayscale-[20%]" : "opacity-100"}`}>
+                    <td id={itemIdx === 0 ? "tour-photo-action" : undefined} className={`px-3 py-2 align-middle transition-opacity duration-200 ${isPaused ? "opacity-35 grayscale-[20%]" : "opacity-100"}`}>
                       <div className="photo-menu-container relative inline-block">
                         <button
                           type="button"
@@ -1785,7 +1785,7 @@ export default function MenuClient({
                     </td>
 
                     {/* Produto com badges de categoria ao lado do nome - Clicável para abrir modal pequeno de edição */}
-                    <td id={itemIdx === 0 ? "tour-product-info" : undefined} className={`px-4 py-2 align-middle transition-opacity duration-200 ${isPaused ? "opacity-35" : "opacity-100"}`}>
+                    <td id={itemIdx === 0 ? "tour-product-info" : undefined} className={`px-2.5 py-2 align-middle transition-opacity duration-200 ${isPaused ? "opacity-35" : "opacity-100"}`}>
                       <button 
                         type="button"
                         onClick={(e) => handleOpenProductModal(item, e)}
@@ -1816,7 +1816,7 @@ export default function MenuClient({
                     </td>
 
                     {/* Adicionais do Produto */}
-                    <td className={`px-3 py-2 align-middle text-center transition-opacity duration-200 ${isPaused ? "opacity-35" : "opacity-100"}`}>
+                    <td className={`px-2 py-2 align-middle text-center whitespace-nowrap transition-opacity duration-200 ${isPaused ? "opacity-35" : "opacity-100"}`}>
                       {item.adicionais && item.adicionais.length > 0 ? (
                         <button
                           type="button"
@@ -1842,7 +1842,7 @@ export default function MenuClient({
                     </td>
 
                     {/* Configuração de Valor e Tamanhos */}
-                    <td id={itemIdx === 0 ? "tour-price-inline" : undefined} className={`px-4 py-2 align-middle text-left whitespace-nowrap transition-opacity duration-200 ${isPaused ? "opacity-35" : "opacity-100"}`}>
+                    <td id={itemIdx === 0 ? "tour-price-inline" : undefined} className={`px-2.5 py-2 align-middle text-left whitespace-nowrap transition-opacity duration-200 ${isPaused ? "opacity-35" : "opacity-100"}`}>
                       <button
                         type="button"
                         onClick={(e) => handleOpenSizesPriceModal(item, e)}
@@ -1868,7 +1868,7 @@ export default function MenuClient({
                     </td>
 
                     {/* Preço promocional em Laranja da Logo com link sublinhado "Editar Promoção" */}
-                    <td id={itemIdx === 0 ? "tour-promo-action" : undefined} className="px-4 py-2 align-middle text-left whitespace-nowrap opacity-100">
+                    <td id={itemIdx === 0 ? "tour-promo-action" : undefined} className="px-2.5 py-2 align-middle text-left whitespace-nowrap opacity-100">
                       <div className="flex flex-col items-start gap-0.5">
                         {item.promoPrice ? (
                           <div className="flex items-center gap-1.5">
@@ -1898,7 +1898,7 @@ export default function MenuClient({
                     </td>
 
                     {/* Disponibilidade Switch (NÃO apagado: full opacity-100) */}
-                    <td id={itemIdx === 0 ? "tour-availability-switch" : undefined} className="px-3 py-2 align-middle text-center opacity-100" onClick={(e) => e.stopPropagation()}>
+                    <td id={itemIdx === 0 ? "tour-availability-switch" : undefined} className="px-2 py-2 align-middle text-center opacity-100" onClick={(e) => e.stopPropagation()}>
                       <div className="flex flex-col items-center justify-center">
                         <Switch
                           checked={item.isAvailable}
@@ -1917,7 +1917,7 @@ export default function MenuClient({
                     </td>
 
                     {/* Quantidade com edição inline rápida */}
-                    <td className={`px-4 py-2 align-middle text-center whitespace-nowrap transition-opacity duration-200 ${isPaused ? "opacity-35" : "opacity-100"}`}>
+                    <td className={`px-2 py-2 align-middle text-center whitespace-nowrap transition-opacity duration-200 ${isPaused ? "opacity-35" : "opacity-100"}`}>
                       {inlineEditingCell?.id === item.id && inlineEditingCell?.field === "dailyLimit" ? (
                         <input
                           type="number"
@@ -1970,8 +1970,8 @@ export default function MenuClient({
                     </td>
 
                     {/* Ações: Duplicar & Excluir */}
-                    <td id={itemIdx === 0 ? "tour-delete-action" : undefined} className="px-4 py-2 text-right opacity-100" onClick={(e) => e.stopPropagation()}>
-                      <div className="inline-flex items-center gap-1">
+                    <td id={itemIdx === 0 ? "tour-delete-action" : undefined} className="px-2.5 py-2 text-right whitespace-nowrap opacity-100" onClick={(e) => e.stopPropagation()}>
+                      <div className="inline-flex items-center gap-0.5">
                         <button
                           type="button"
                           onClick={(e) => handleDuplicateProduct(item, e)}
