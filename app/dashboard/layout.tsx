@@ -13,13 +13,20 @@ export default async function DashboardLayout({
     listAccessibleStoreLinks().catch(() => null),
   ])
   
-  const stores =
+  const rawStores =
     linksResult?.status === 'success' && linksResult.stores.length > 0
       ? linksResult.stores
       : [
           { name: 'Casa Noma', slug: 'casa-noma' },
           { name: 'Bistrô Vila Nova', slug: 'bistro-vila-nova' },
         ]
+
+  // Keep primary demo store ("casa-noma") first so sidebar & "Ver Loja" match active store data
+  const stores = [...rawStores].sort((a, b) => {
+    if (a.slug === 'casa-noma') return -1
+    if (b.slug === 'casa-noma') return 1
+    return 0
+  })
 
   const hasStores =
     stores.length > 0 ||
