@@ -3,6 +3,7 @@
 Plataforma SaaS completa para gestão de delivery e cardápio digital multi-lojas, com painel operacional em tempo real (pedidos, cardápio, clientes, estoque, caixa & finanças, marketing/promoções e faturamento) e vitrine pública para clientes finais.
 
 > **Nota de Autoria Colaborativa:** O **DeliPlus** foi concebido e desenvolvido em parceria com outro desenvolvedor, unindo arquitetura colaborativa, design de produto e engenharia full stack do zero à produção.  
+> **Demo ao Vivo (Vercel):** [Acessar Demo](https://deliplus-demo.vercel.app/)  
 > **Vídeo de Demonstração (YouTube):** [Assistir no YouTube](https://youtu.be/YjzrpjavQvo)  
 > **Modo Portfólio:** Esta versão é uma **demonstração interativa 100% standalone**, sem necessidade de variáveis de ambiente ou credenciais externas (Clerk, Supabase ou Stripe).
 
